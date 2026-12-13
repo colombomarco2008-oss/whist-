@@ -21,6 +21,7 @@ const srv = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server: srv, path: '/ws', maxPayload: 4096 });
 const rooms = new Map();
+const REACTIONS = ['👏', '😂', '😮', '🔥', '\u2764\uFE0F', '👍', '😭', '🎉'];
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
 
 function mkCode() {
@@ -127,6 +128,13 @@ wss.on('connection', ws => {
     if (m.t === 'create') return join(ws, m, true);
     if (m.t === 'join') return join(ws, m, false);
     const room = ws.room; if (!room) return;
+    if (m.t === 'react') {
+      if (!REACTIONS.includes(m.e)) return;
+      const now = Date.now(), en = ws.entry; en.rx = (en.rx || []).filter(x => now - x < 5000);
+      if (en.rx.length >= 6) return; en.rx.push(now);
+      const from = room.pl.indexOf(en);
+      return void room.pl.forEach(p => !p.bot && send(p.ws, { t: 'react', from, e: m.e }));
+    }
     const isHost = room.hostEntry === ws.entry;
     if (m.t === 'opts' && isHost && !room.playing) {
       if ([5, 6, 7].includes(m.N)) room.opts.N = m.N;

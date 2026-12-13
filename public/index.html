@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Whist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
 <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+<style>
 :root{--bg:#f4f1ea;--fg:#1d2a22;--sf:#fff;--ac:#1f6b4a;--mut:#6b756e;--bd:#d8d3c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#4fb383;--mut:#9aa89f;--bd:#35493d}}
-:root[data-theme="dark"]{--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#4fb383;--mut:#9aa89f;--bd:#35493d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#2f8f66;--mut:#9aa89f;--bd:#35493d}}
+:root[data-theme="dark"]{--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#2f8f66;--mut:#9aa89f;--bd:#35493d}
 *{box-sizing:border-box}html{color-scheme:light dark}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:720px;margin:0 auto;padding:6px 8px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
@@ -44,7 +44,7 @@ h1{font-size:17px;margin:0}#info{color:var(--mut);font-size:13px}
 #world.play .fan{display:none}
 @keyframes in{from{transform:translateY(90px) scale(.7);opacity:0}}
 .tk.out .cd{opacity:0;transform:scale(.5);transition:.6s}
-.cd{position:relative;display:inline-block;flex:none;font-size:13px;width:5em;height:7.2em;background:linear-gradient(145deg,#fff,#efe8d8);border-radius:.5em;box-shadow:0 1px 2px #0005,0 .3em .6em #0003;color:#1c1c1c;font-family:Georgia,"Times New Roman",serif}
+.cd{outline:1px solid rgba(0,0,0,.16);outline-offset:-1px;position:relative;display:inline-block;flex:none;font-size:13px;width:5em;height:7.2em;background:linear-gradient(145deg,#fff,#efe8d8);border-radius:.5em;box-shadow:0 1px 2px #0005,0 .3em .6em #0003;color:#1c1c1c;font-family:Georgia,"Times New Roman",serif}
 .cd.r{color:#b3221b}
 .ix{position:absolute;left:.3em;top:.2em;text-align:center;font-size:1.1em;line-height:.95;font-weight:700}
 .ix.b{left:auto;right:.3em;top:auto;bottom:.2em;transform:rotate(180deg)}
@@ -85,7 +85,7 @@ input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd)
 .pavs{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid #fff9;flex:none}
 .pavs.sm2{width:36px;height:36px;font-size:20px;border-width:2px}
 .pk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
-.ei{background:var(--bg);padding:3px 7px;font-size:22px;border:2px solid transparent;margin:0}.ei.on{border-color:var(--ac)}
+.ei{color:var(--fg);background:var(--bg);padding:3px 7px;font-size:22px;border:2px solid transparent;margin:0}.ei.on{border-color:var(--ac)}
 .ci{width:30px;height:30px;padding:0;margin:0;border-radius:50%;border:3px solid transparent}.ci.on{border-color:#fff;outline:2px solid var(--ac)}
 .seats{margin:8px 0}.ls{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--bd);border-radius:10px;margin:4px 0;text-align:left}.ls.off{opacity:.6}
 .code{font-family:monospace;letter-spacing:.15em;background:var(--bg);padding:0 8px;border-radius:6px}
@@ -129,14 +129,27 @@ body.strip #trk{display:none}
 @media (min-width:900px){.many .dt{display:inline}}
 .priv{text-align:left;font-size:14px}.priv h4{margin:10px 0 2px;font-size:15px}.priv p,.priv ul{margin:2px 0}.priv ul{padding-left:20px}.warn{background:#fff3c4;color:#222;border-radius:8px;padding:6px 8px;font-size:13px;text-align:left}
 a{color:var(--ac)}
+
+.s1{display:block}.sep{display:none}.s br{display:none}
+@media (min-width:900px){.s1,.sep{display:inline}.s br{display:inline}}
+#rxw{display:none;position:absolute;right:8px;bottom:8px;z-index:8}
+#rxb{width:42px;height:42px;border-radius:50%;padding:0;margin:0;font-size:22px;background:#ffffffe6;color:#222;box-shadow:0 2px 8px #0008}
+#rxt{display:none;position:absolute;right:0;bottom:50px;background:#000c;border-radius:24px;padding:6px 4px;flex-direction:column;gap:2px}
+#rxt.open{display:flex}
+#rxt button{width:40px;height:40px;padding:0;margin:0;font-size:22px;background:transparent;color:#fff;border-radius:50%}
+#rxf{position:absolute;right:0;top:0;bottom:0;width:90px;pointer-events:none;overflow:hidden;z-index:7}
+.rf{position:absolute;bottom:56px;right:18px;font-size:30px;line-height:1;animation:rfl 3s ease-out forwards}
+.rf i{position:absolute;right:-8px;bottom:-8px;width:17px;height:17px;font-size:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;border:1px solid #fffa}
+@keyframes rfl{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1;transform:translate(calc(var(--dx)*.3),-30px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-300px) scale(1)}}
 </style></head><body><main>
 <div class="hd"><h1>Whist <button id="exit" onclick="leaveGame()">Esci</button></h1><div id="info"></div></div>
 <div id="chips"></div>
-<div id="stage"><div id="fit"><div id="world"><div id="felt"></div><div id="dk"></div><div id="trk"></div></div></div></div>
+<div id="stage"><div id="fit"><div id="world"><div id="felt"></div><div id="dk"></div><div id="trk"></div></div></div><div id="rxf"></div><div id="rxw"><div id="rxt"></div><button id="rxb" onclick="toggleRx()" aria-label="Reazioni">😊</button></div></div>
 <div id="trs"></div>
 <div id="side"><div id="tmr"><i></i></div><div id="msg"></div><div id="hand"></div></div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 </main>
+<script src="config.js"></script>
 <script src="engine.js"></script>
 <script>
 const SU=['♠\uFE0E','♥\uFE0E','♦\uFE0E','♣\uFE0E'],RK=['','','2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -146,7 +159,7 @@ const P={2:'c25 c75',3:'c20 c50 c80',4:'l20 r20 l80 r80',5:'l20 r20 c50 l80 r80'
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let G={},Rc=0,ME=0,NET=null,ENG=null,LOB=null,inGame=false,TOTAL=0,CODE='',TOKEN='',PROF;
 const SET={np:4,N:7,K:2,T:0,B:2};
-const PRIV={titolare:'Marco Colombo',email:'colombomarco2008@gmail.com',hosting:'Render Services, Inc.',regione:'Francoforte',data:'12 dicembre 2026'};
+const PRIV=Object.assign({titolare:'[NOME E COGNOME DEL TITOLARE]',email:'[EMAIL DI CONTATTO]',hosting:'Render Services, Inc.',regione:'[indica la regione scelta, es. Francoforte (UE)]',data:'12 dicembre 2026'},window.PRIV||{});
 const FAST=/[?&]fast=1/.test(location.search);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(h){$('bx').innerHTML=h;$('ov').style.display='flex'}
@@ -182,7 +195,7 @@ function cam(p,zm){let t,z=1,y=0;if(p!==null){const a=-AN[p];t=Rc+(((a-Rc)%360+5
  NM.forEach((_,i)=>{const e=$('p'+i),th=(AN[i]+t)*Math.PI/180;e.style.transform=`translate(-50%,0) rotate(${-(AN[i]+t)}deg)`;e.style.setProperty('--bx',Math.sin(th)*90+'px');e.style.setProperty('--by',-Math.cos(th)*90+'px');e.style.setProperty('--tx',Math.cos(th)*62+'px');e.style.setProperty('--ty',Math.sin(th)*62+'px')})}
 const sh=(el,c,on)=>{const e=el.querySelector('.bg.'+c);if(e)e.style.display=on?'inline-flex':'none'};
 function upd(){NM.forEach((m,i)=>{const a=$('p'+i),c=$('c'+i);if(!a||!c)return;
- c.querySelector('.s').innerHTML=`Dich. <b>${G.bids[i]??'–'}</b> · Prese <b>${G.won[i]}</b><br><span class="dt"> · </span><b>${G.scores[i]}</b> pt`;
+ c.querySelector('.s').innerHTML=`<span class="s1">Dich. <b>${G.bids[i]??'–'}</b></span><span class="sep"> · </span><span class="s1">Prese <b>${G.won[i]}</b></span><br><span class="dt"> · </span><b>${G.scores[i]}</b> pt`;
  const q=a.querySelector('.bd'),bb=G.bids[i];if(bb!==null&&bb!==undefined){q.style.display='block';q.innerHTML=`${bb}<small>fatte ${G.won[i]}</small>`}else q.style.display='none';
  [a,c].forEach(e=>{sh(e,'m',G.dealer===i);sh(e,'f',G.fshow&&G.first===i)})})}
 function mark(i){NM.forEach((_,k)=>{$('p'+k).classList.toggle('on',k===i);$('c'+k).classList.toggle('on',k===i)})}
@@ -214,7 +227,7 @@ async function pickDealer(d){const id=++G.pk,rd=(d-ME+NP)%NP;mark(-1);cam(null);
 function handle(e){const t=e.t,R=p=>(p-ME+NP)%NP;
  if(t=='start'){TOTAL=e.total;G={scores:[],hist:[],bids:[],won:[],round:0,dealer:-1,first:-1,hands:[],cnt:[],trick:[],mode:'',pk:0};
   setSeats(e.seats);Object.assign(G,{scores:Z(0),bids:Z(null),won:Z(0),hands:Array.from({length:NP},()=>[]),cnt:Z(0)});
-  $('dk').innerHTML='';$('trk').innerHTML='';$('hand').innerHTML='';$('info').textContent='';msg('');hide();upd();inGame=true;$('exit').style.display='inline-block';return}
+  $('dk').innerHTML='';$('trk').innerHTML='';$('hand').innerHTML='';$('info').textContent='';msg('');hide();upd();inGame=true;$('exit').style.display='inline-block';$('rxw').style.display='block';return}
  if(t=='pickdealer'){pickDealer(e.d);return}
  if(t=='round'){G.pk++;Object.assign(G,{round:e.r,n:e.n,dealer:R(e.dealer),first:R(e.first),trump:e.trump,tc:e.tc,hands:[e.hand,...Array.from({length:NP-1},()=>[])],cnt:Z(e.n),bids:Z(null),won:Z(0),trick:[],fshow:true,mode:''});
   hide();stopTimer();setInfo(false);setDeck(false);mark(-1);for(let i=0;i<NP;i++)say(i,'');$('world').classList.remove('play');document.body.classList.remove('playing');$('trs').innerHTML='';cam(null);
@@ -239,7 +252,7 @@ function handle(e){const t=e.t,R=p=>(p-ME+NP)%NP;
   G={scores:[],hist:[],bids:[],won:[],round:e.r,n:e.n,trick:[],mode:'',pk:0,hands:[]};
   setSeats(e.seats);
   Object.assign(G,{scores:rot(e.scores),hist:e.hist.map(h=>({n:h.n,b:rot(h.b),w:rot(h.w),d:rot(h.d)})),dealer:R(e.dealer),first:R(e.first),trump:e.trump,tc:e.tc,hands:[e.hand||[],...Array.from({length:NP-1},()=>[])],cnt:rot(e.cnt),bids:rot(e.bids),won:rot(e.won),fshow:e.phase=='bid'});
-  inGame=true;$('exit').style.display='inline-block';
+  inGame=true;$('exit').style.display='inline-block';$('rxw').style.display='block';
   if(e.n){setInfo(true);setDeck(true);upd();for(let i=0;i<NP;i++)fan(i);showHand();
    (e.trick||[]).forEach(x=>{G.trick.push({p:R(x.p),c:x.c});addTrk(R(x.p),x.c);stripAdd(R(x.p),x.c)});
    if(e.phase=='play'||e.phase=='score'){$('world').classList.add('play');if(e.phase=='play')document.body.classList.add('playing');cam(null)}else if(e.turn>=0){mark(R(e.turn));cam(R(e.turn),R(e.turn)!=0)}}
@@ -260,8 +273,8 @@ function podium(sc){const o=[...Array(NP).keys()].sort((a,b)=>sc[b]-sc[a]),H=[15
  const mid=NP>4?'Poi: '+o.slice(3,NP-1).map((i,k)=>`${k+4}° ${NM[i]} (${sc[i]})`).join(', ')+'<br>':'';
  const lastTxt=NP>=4?`${mid}e per ultimo… <b>${NM[o[NP-1]]}</b> (${sc[o[NP-1]]} pt)`:'';
  show(`<h2 style="margin:0">🏆 Classifica finale</h2><div class="pod">${col(1)}${col(0)}${col(2)}</div><p class="p4">${lastTxt}</p><button id="pg">Tabella completa</button>`);
- setTimeout(()=>{const cs=['#f5d36b','#e0705a','#2f7de1','#3aa66f','#d6537b','#fff'];for(let i=0;i<46;i++){const s=document.createElement('i');s.className='cfp';s.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%6]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),9000)}},2800);
- $('pg').onclick=()=>{show(`<h3 style="margin:0 0 8px">Tabella completa</h3>${tableHTML(null,false)}<button id="pg2">Continua</button>`);$('pg2').onclick=()=>{inGame=false;$('exit').style.display='none';if(NET&&NET.online)lobbyScreen();else{ENG=null;NET=null;resetBoard();mainScreen()}}}}
+ setTimeout(()=>{const cs=['#f5d36b','#e0705a','#2f7de1','#3aa66f','#d6537b','#9b59b6'];for(let i=0;i<46;i++){const s=document.createElement('i');s.className='cfp';s.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%6]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),9000)}},2800);
+ $('pg').onclick=()=>{show(`<h3 style="margin:0 0 8px">Tabella completa</h3>${tableHTML(null,false)}<button id="pg2">Continua</button>`);$('pg2').onclick=()=>{inGame=false;$('exit').style.display='none';$('rxw').style.display='none';$('rxt').classList.remove('open');if(NET&&NET.online)lobbyScreen();else{ENG=null;NET=null;resetBoard();mainScreen()}}}}
 
 /* ===== profilo e menu ===== */
 const EMS=['😀','😎','🤠','🧐','😈','🤖','🦊','🐱','🐼','🦁','👻','🎩'],COLS=['#2f7de1','#e0705a','#8e5bd4','#e0a13a','#3aa66f','#d6537b','#26a6b8','#6b7280'];
@@ -285,7 +298,7 @@ function chg(k,v){if(NET&&NET.online){NET.send({t:'opts',[k]:v});return}SET[k]=v
 function privacyScreen(ret){const draft=/\[/.test(PRIV.titolare+PRIV.email+PRIV.regione);
  show(`<h3 style="margin:0 0 6px">Informativa sulla privacy</h3>${draft?'<p class="warn">⚠ Bozza: prima di pubblicare compila i campi tra [parentesi quadre] nella costante PRIV del codice.</p>':''}<div class="priv">
 <h4>Titolare del trattamento</h4><p>${esc(PRIV.titolare)} · contatto: ${esc(PRIV.email)}</p>
-<h4>Quali dati tratta il gioco</h4><ul><li>Il nome, la faccina e il colore che scegli: li vedono gli altri giocatori del tuo tavolo.</li><li>Le scelte di gioco (dichiarazioni, carte giocate, punteggi), solo per far funzionare la partita.</li><li>Dati tecnici di connessione, come l’indirizzo IP, necessari al funzionamento e visibili al fornitore di hosting.</li></ul><p>Non servono account, email o dati di pagamento. Non ci sono pubblicità, profilazione o strumenti di statistica, e il sito non carica servizi di terze parti.</p>
+<h4>Quali dati tratta il gioco</h4><ul><li>Il nome, la faccina e il colore che scegli: li vedono gli altri giocatori del tuo tavolo.</li><li>Le scelte di gioco (dichiarazioni, carte giocate, punteggi), solo per far funzionare la partita.</li><li>Le reazioni emoji che invii: vengono mostrate in tempo reale agli altri giocatori del tavolo e non vengono salvate.</li><li>Dati tecnici di connessione, come l’indirizzo IP, necessari al funzionamento e visibili al fornitore di hosting.</li></ul><p>Non servono account, email o dati di pagamento. Non ci sono pubblicità, profilazione o strumenti di statistica, e il sito non carica servizi di terze parti.</p>
 <h4>Finalità e base giuridica</h4><p>I dati servono solo a farti giocare (esecuzione del servizio che richiedi, art. 6.1.b GDPR) e a mantenere il servizio sicuro e funzionante (legittimo interesse, art. 6.1.f GDPR).</p>
 <h4>Conservazione</h4><p>I dati dei tavoli restano solo nella memoria del server e vengono eliminati circa 10 minuti dopo l’uscita dell’ultimo giocatore o al riavvio del server. Il profilo salvato sul tuo dispositivo resta finché non lo cancelli dal browser. I registri tecnici dell’hosting seguono le politiche del fornitore.</p>
 <h4>Salvataggio nel browser</h4><p>Il gioco salva sul tuo dispositivo nome, faccina e colore per ricordarli la volta dopo (archiviazione locale del browser, strumento tecnico). Non usa cookie di profilazione né tracciamento.</p>
@@ -314,10 +327,19 @@ function connect(first){closeNet();show('<p>Connessione in corso…</p>');
  ws.onerror=()=>{};
  ws.onclose=()=>{if(!NET||NET.ws!==ws)return;if(CODE&&TOKEN){msg('Connessione persa, riprovo…');setTimeout(()=>{if(CODE&&TOKEN)connect(()=>NET.send({t:'join',code:CODE,token:TOKEN,...prof()}))},1500)}else{NET=null;onlineScreen('',opened?'Connessione chiusa.':'Il gioco online non è disponibile in questa pagina: serve il server (vedi istruzioni).')}}}
 function closeNet(){if(NET&&NET.ws){const w=NET.ws;NET=null;try{w.close()}catch(e){}}}
+
+const RXS=['👏','😂','😮','🔥','\u2764\uFE0F','👍','😭','🎉'];let rxLast=0;
+function buildRx(){$('rxt').innerHTML=RXS.map(x=>`<button onclick="sendRx('${x}')">${x}</button>`).join('')}
+function toggleRx(){$('rxt').classList.toggle('open')}
+function sendRx(e){const n=Date.now();if(n-rxLast<500)return;rxLast=n;if(NET&&NET.online)NET.send({t:'react',e});else{floatRx(0,e);botReact()}$('rxt').classList.remove('open')}
+function floatRx(p,e){const f=$('rxf');if(!f)return;const d=document.createElement('div');d.className='rf';d.style.setProperty('--dx',(Math.random()*40-30)+'px');d.innerHTML=`${e}<i style="background:${CL[p]||'#666'}">${EM[p]||''}</i>`;f.appendChild(d);setTimeout(()=>d.remove(),3100)}
+function botReact(){if(NP>1&&Math.random()<.4){const p=1+Math.floor(Math.random()*(NP-1));setTimeout(()=>{if(inGame&&NET&&!NET.online)floatRx(p,RXS[Math.floor(Math.random()*RXS.length)])},500+Math.random()*1500)}}
+buildRx();
 function onNet(m){
  if(m.t=='joined'){CODE=m.code;TOKEN=m.token;ME=m.seat;try{history.replaceState(null,'','?tavolo='+CODE)}catch(e){}}
  else if(m.t=='lobby'){LOB=m;ME=m.me;if(!inGame)lobbyScreen()}
  else if(m.t=='ev')handle(m.e);
+ else if(m.t=='react'){if(inGame)floatRx((m.from-ME+NP)%NP,m.e)}
  else if(m.t=='err'){CODE='';TOKEN='';onlineScreen('',esc(m.msg))}}
 function lobbyScreen(){const L=LOB;if(!L)return;const host=L.host===ME,np=L.players.length,link=location.origin+location.pathname+'?tavolo='+L.code;
  const ro=`<p class="sm">Carte iniziali: ${L.opts.N} · Punti ±${L.opts.K} · Tempo: ${TL[L.opts.T]} · Bot: ${BL[L.opts.B]}<br>${L.deck}</p>`;
@@ -325,7 +347,7 @@ function lobbyScreen(){const L=LOB;if(!L)return;const host=L.host===ME,np=L.play
 function copyLink(){const l=$('lk');try{navigator.clipboard.writeText(l.value)}catch(e){}l.select()}
 function resetBoard(){ME=0;setSeats([{name:'Tu',em:'😀',color:'#2f7de1'},{name:'Anna',em:'👩',color:'#e0705a'},{name:'Marco',em:'🧔',color:'#8e5bd4'},{name:'Giulia',em:'👱‍♀️',color:'#e0a13a'}]);
  G={scores:Z(0),hist:[],bids:Z(null),won:Z(0),round:0,dealer:-1,first:-1,hands:Array.from({length:NP},()=>[]),cnt:Z(0),trick:[],mode:'',pk:0};
- $('dk').innerHTML='';$('trk').innerHTML='';$('hand').innerHTML='';$('info').textContent='';msg('');stopTimer();$('world').classList.remove('play');document.body.classList.remove('playing');$('trs').innerHTML='';$('exit').style.display='none';upd()}
+ $('dk').innerHTML='';$('trk').innerHTML='';$('hand').innerHTML='';$('info').textContent='';msg('');stopTimer();$('world').classList.remove('play');document.body.classList.remove('playing');$('trs').innerHTML='';$('exit').style.display='none';$('rxw').style.display='none';$('rxt').classList.remove('open');upd()}
 function leaveGame(){if(NET&&NET.online){CODE='';TOKEN='';LOB=null;NET.send({t:'leave'});closeNet();try{history.replaceState(null,'',location.pathname)}catch(e){}}
  if(ENG){ENG.stop();ENG=null}NET=null;inGame=false;resetBoard();mainScreen()}
 PROF=loadProf();resetBoard();mainScreen();

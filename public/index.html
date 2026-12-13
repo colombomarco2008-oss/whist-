@@ -328,7 +328,7 @@ function connect(first){closeNet();show('<p>Connessione in corso…</p>');
  ws.onclose=()=>{if(!NET||NET.ws!==ws)return;if(CODE&&TOKEN){msg('Connessione persa, riprovo…');setTimeout(()=>{if(CODE&&TOKEN)connect(()=>NET.send({t:'join',code:CODE,token:TOKEN,...prof()}))},1500)}else{NET=null;onlineScreen('',opened?'Connessione chiusa.':'Il gioco online non è disponibile in questa pagina: serve il server (vedi istruzioni).')}}}
 function closeNet(){if(NET&&NET.ws){const w=NET.ws;NET=null;try{w.close()}catch(e){}}}
 
-const RXS=['👏','😂','😮','🔥','\u2764\uFE0F','👍','😭','🎉'];let rxLast=0;
+const RXS=['👏','😂','🫪','😎','\u2764\uFE0F','🤬','🤡','😭','🎉'];let rxLast=0;
 function buildRx(){$('rxt').innerHTML=RXS.map(x=>`<button onclick="sendRx('${x}')">${x}</button>`).join('')}
 function toggleRx(){$('rxt').classList.toggle('open')}
 function sendRx(e){const n=Date.now();if(n-rxLast<500)return;rxLast=n;if(NET&&NET.online)NET.send({t:'react',e});else{floatRx(0,e);botReact()}$('rxt').classList.remove('open')}

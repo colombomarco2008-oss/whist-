@@ -2,16 +2,17 @@
 <html lang="it"><head><meta charset="utf-8"><title>Whist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+<meta name="color-scheme" content="light dark">
 <style>
 :root{--bg:#f4f1ea;--fg:#1d2a22;--sf:#fff;--ac:#1f6b4a;--mut:#6b756e;--bd:#d8d3c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#2f8f66;--mut:#9aa89f;--bd:#35493d}}
 :root[data-theme="dark"]{--bg:#14201a;--fg:#e8efe9;--sf:#1e2d25;--ac:#2f8f66;--mut:#9aa89f;--bd:#35493d}
-*{box-sizing:border-box}html{color-scheme:light dark}html,body{height:100%}
+*{box-sizing:border-box}html{color-scheme:light dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}body{overscroll-behavior:none}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:6px 8px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+main{max-width:720px;margin:0 auto;padding:6px 8px;height:calc(var(--app-h,100vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .hd{display:flex;justify-content:space-between;align-items:baseline;flex:none}
 h1{font-size:17px;margin:0}#info{color:var(--mut);font-size:13px}
-#chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;margin:4px 0;flex:none}
+#chips{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:5px;margin:4px 0;flex:none}
 #chips.many{grid-template-columns:repeat(5,1fr)}#chips.many .ch{font-size:10px;padding:2px}#chips.many .ch .n{font-size:12px}
 .ch{background:var(--sf);border:2px solid var(--bd);border-radius:10px;padding:3px 4px;font-size:11px;line-height:1.25;text-align:center;transition:.3s}
 .ch .n{font-size:13px;white-space:nowrap}.ch.on{border-color:#e0b43a;box-shadow:0 0 8px #e0b43a}.ch.win{background:#fff3c4;color:#222}
@@ -66,7 +67,7 @@ button:disabled{opacity:.3;cursor:not-allowed}
 .sc small{display:block;color:var(--mut);font-size:10px}.g{color:#2e9e62}.l{color:#d9534f}
 .nw{animation:row 1s}@keyframes row{from{opacity:0;transform:translateY(-14px);background:#e0b43a55}}
 .tot td{font-weight:700;font-size:16px}
-@media (min-width:900px){
+@media (min-width:900px) and (pointer:fine){
 main{max-width:1560px;padding:10px 16px;display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr) minmax(300px,390px);grid-template-rows:auto minmax(0,1fr);gap:0 16px}
 .hd{grid-column:1/4;margin-bottom:8px}h1{font-size:22px}#info{font-size:16px}
 #chips{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:14px;margin:0}
@@ -110,11 +111,11 @@ input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd)
 #dk .tc .cd{box-shadow:0 0 0 2px #ffd95a,0 0 12px 4px #ffd95a;animation:glow 1.4s infinite alternate}
 @keyframes glow{to{box-shadow:0 0 0 2px #ffd95a,0 0 22px 9px #ffd95a}}
 .hc.dl{animation:dealh .5s backwards}@keyframes dealh{from{opacity:0;transform:translateY(-140px) rotate(20deg)}}
-.orow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;text-align:left;flex-wrap:wrap}.orow>span{font-size:14px}.orow .tg{margin:2px;padding:5px 10px;font-size:14px}
+.orow{display:block;margin:8px 0;text-align:left}.orow>span{display:block;font-size:14px;margin-bottom:3px}.orow>div{display:flex;flex-wrap:wrap;gap:4px}.orow .tg{margin:0;padding:6px 12px;font-size:14px}
 .tg.x{padding:1px 8px;margin:0 0 0 auto;font-size:13px}
 .tw{overflow-x:auto}.sc.tight{font-size:11px}.sc.tight td,.sc.tight th{padding:3px 2px}
-@media (min-width:900px){#chips.many{gap:6px;grid-template-columns:1fr;justify-content:flex-start;overflow-y:auto;min-height:0;max-height:100%}#chips.many .ch{font-size:12px;padding:0 8px 0 0;gap:8px}#chips.many .ch .n{font-size:14px}.many .pf{width:42px;font-size:22px}.many .tx{padding:4px 0}.many .s br{display:none}body.many main{grid-template-columns:minmax(240px,330px) minmax(0,1fr) minmax(250px,320px)}}
-@media (max-width:899px){#chips{max-height:36vh;overflow-y:auto}#chips.many .s{font-size:10px;line-height:1.15}}
+@media (min-width:900px) and (pointer:fine){#chips.many{gap:6px;grid-template-columns:1fr;justify-content:flex-start;overflow-y:auto;min-height:0;max-height:100%}#chips.many .ch{font-size:12px;padding:0 8px 0 0;gap:8px}#chips.many .ch .n{font-size:14px}.many .pf{width:42px;font-size:22px}.many .tx{padding:4px 0}.many .s br{display:none}body.many main{grid-template-columns:minmax(240px,330px) minmax(0,1fr) minmax(250px,320px)}}
+@media not all and (min-width:900px) and (pointer:fine){#chips{max-height:36vh;overflow-y:auto}#chips.many .s{font-size:10px;line-height:1.15}}
 
 .dt{display:none}
 #trs{display:none;flex:none;justify-content:center;align-items:flex-start;min-height:calc(7.2em + 8px);padding:3px 0 2px}
@@ -126,12 +127,12 @@ body.strip #trk{display:none}
 #trs .te.ld .cd{box-shadow:0 0 0 2px #ffd95a,0 0 8px 2px #ffd95a}
 #trs .te.w .cd{box-shadow:0 0 0 3px #fff,0 0 14px 5px #ffd95a}
 #trs .te.out{opacity:0;transition:.6s}
-@media (min-width:900px){.many .dt{display:inline}}
+@media (min-width:900px) and (pointer:fine){.many .dt{display:inline}}
 .priv{text-align:left;font-size:14px}.priv h4{margin:10px 0 2px;font-size:15px}.priv p,.priv ul{margin:2px 0}.priv ul{padding-left:20px}.warn{background:#fff3c4;color:#222;border-radius:8px;padding:6px 8px;font-size:13px;text-align:left}
 a{color:var(--ac)}
 
 .s1{display:block}.sep{display:none}.s br{display:none}
-@media (min-width:900px){.s1,.sep{display:inline}.s br{display:inline}}
+@media (min-width:900px) and (pointer:fine){.s1,.sep{display:inline}.s br{display:inline}}
 #rxw{display:none;position:absolute;right:8px;bottom:8px;z-index:8}
 #rxb{width:42px;height:42px;border-radius:50%;padding:0;margin:0;font-size:22px;background:#ffffffe6;color:#222;box-shadow:0 2px 8px #0008}
 #rxt{display:none;position:absolute;right:0;bottom:50px;background:#000c;border-radius:24px;padding:6px 4px;flex-direction:column;gap:2px}
@@ -141,6 +142,10 @@ a{color:var(--ac)}
 .rf{position:absolute;bottom:56px;right:18px;font-size:30px;line-height:1;animation:rfl 3s ease-out forwards}
 .rf i{position:absolute;right:-8px;bottom:-8px;width:17px;height:17px;font-size:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;border:1px solid #fffa}
 @keyframes rfl{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1;transform:translate(calc(var(--dx)*.3),-30px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-300px) scale(1)}}
+#rot{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--fg);align-items:center;justify-content:center;text-align:center;font-size:20px;padding:20px}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rot{display:flex}}
+#rxt.wide{width:92px;flex-direction:row;flex-wrap:wrap;justify-content:center}
+.bids{display:grid;gap:6px;max-width:340px;margin:6px auto 0}.bids button{margin:0;padding:10px 0}
 </style></head><body><main>
 <div class="hd"><h1>Whist <button id="exit" onclick="leaveGame()">Esci</button></h1><div id="info"></div></div>
 <div id="chips"></div>
@@ -149,9 +154,12 @@ a{color:var(--ac)}
 <div id="side"><div id="tmr"><i></i></div><div id="msg"></div><div id="hand"></div></div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 </main>
+<div id="rot"><div>📱<br>Ruota il telefono in verticale per giocare</div></div>
 <script src="config.js"></script>
 <script src="engine.js"></script>
 <script>
+const PCQ='(min-width:900px) and (pointer:fine)';
+function setH(){document.documentElement.style.setProperty('--app-h',innerHeight+'px')}setH();addEventListener('resize',setH);addEventListener('orientationchange',()=>setTimeout(setH,200));
 const SU=['♠\uFE0E','♥\uFE0E','♦\uFE0E','♣\uFE0E'],RK=['','','2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 let NP=4,AN=[0,90,180,270];
 let NM=['Tu','Anna','Marco','Giulia'],EM=['😀','👩','🧔','👱‍♀️'],CL=['#2f7de1','#e0705a','#8e5bd4','#e0a13a'];
@@ -181,10 +189,10 @@ function setSeats(list){NP=list.length;AN=Array.from({length:NP},(_,i)=>360*i/NP
 function build(){document.querySelectorAll('.seat').forEach(e=>e.remove());
  $('world').style.setProperty('--ff',(NP>6?4.6:NP>4?5.4:6)+'px');
  $('world').insertAdjacentHTML('beforeend',NM.map((m,i)=>`<div class="seat" style="transform:rotate(${AN[i]}deg) translateY(175px)"><div class="fan" id="f${i}"></div><div class="av" id="p${i}" style="background:${CL[i]}">${EM[i]}<i class="bg m">M</i><i class="bg f">1°</i><div class="bub"></div><div class="bd"></div></div></div>`).join(''));
- $('chips').className=NP>6?'many':'';document.body.classList.toggle('many',NP>6);
+ $('chips').className=NP>6?'many':'';$('chips').style.setProperty('--cols',NP<=4?NP:NP<=6?3:5);document.body.classList.toggle('many',NP>6);
  $('chips').innerHTML=NM.map((m,i)=>`<div class="ch" id="c${i}"><span class="pf" style="background:${CL[i]}">${EM[i]}</span><div class="tx"><div class="n"><span class="em">${EM[i]}</span> <b>${m}</b> <i class="bg m">M</i><i class="bg f">1°</i></div><div class="s"></div></div></div>`).join('');
  fit();cam(null)}
-function setStrip(){document.body.classList.toggle('strip',!matchMedia('(min-width:900px)').matches&&NP>4)}
+function setStrip(){document.body.classList.toggle('strip',!matchMedia(PCQ).matches&&NP>4)}
 function stripAdd(p,c){if(!document.body.classList.contains('strip'))return;const t=$('trs');t.style.fontSize=Math.min(12,((t.clientWidth||360)-12)/(5+(NP-1)*2.4))+'px';const d=document.createElement('div');d.className='te'+(G.trick.length==1?' ld':'');d.dataset.p=p;d.innerHTML=cd(c)+`<span class="eb" style="background:${CL[p]}">${EM[p]}</span>`;t.appendChild(d)}
 function stripWin(w){const e=document.querySelector(`#trs .te[data-p="${w}"]`);if(e)e.classList.add('w')}
 function stripClear(){const els=[...document.querySelectorAll('#trs .te:not(.out)')];els.forEach(e=>e.classList.add('out'));setTimeout(()=>els.forEach(e=>e.remove()),600)}
@@ -204,8 +212,8 @@ function say(p,h){const b=$('p'+p).querySelector('.bub');b.innerHTML=h;b.style.d
 function fan(p,dl){$('f'+p).innerHTML=Array.from({length:G.cnt[p]||0}).map((_,i)=>`<div class="cd bk ${dl?'dl':''}" style="animation-delay:${i*70}ms"></div>`).join('')}
 function msg(h){$('msg').innerHTML=h}
 function showHand(L,dl){const h=[...G.hands[0]].sort((a,b)=>a.s-b.s||b.r-a.r),H=$('hand');
- const pc=matchMedia('(min-width:900px)').matches,nn=G.n||7,k4=Math.min(nn,4);
- H.style.fontSize=(pc?Math.min(20,(H.clientWidth-16)/(k4*5+(k4-1)*.5)):Math.min(NP>6?13:NP>4?15:17,(H.clientWidth-16)/(5+(nn-1)*2.7)))+'px';
+ const pc=matchMedia(PCQ).matches,nn=G.n||7,k4=Math.min(nn,4);
+ H.style.fontSize=(pc?Math.min(20,((H.clientWidth||innerWidth)-16)/(k4*5+(k4-1)*.5)):Math.min(NP>6?13:NP>4?15:17,((H.clientWidth||innerWidth)-16)/(5+(nn-1)*2.7)))+'px';
  H.innerHTML=h.map((c,i)=>{const ok=L&&L.some(x=>x.s==c.s&&x.r==c.r);return `<span class="hc ${ok?'lg':L?'dim':''} ${dl?'dl':''}" style="${dl?`animation-delay:${i*90}ms`:''}" onclick="hp(${c.s},${c.r})">${cd(c)}</span>`}).join('')}
 function hp(s,r){if(G.mode=='card'&&G.legal.some(x=>x.s==s&&x.r==r)){G.mode='';stopTimer();NET.send({t:'act',v:{s,r}})}}
 function sendAct(v){G.mode='';stopTimer();msg('');NET.send({t:'act',v})}
@@ -236,7 +244,7 @@ function handle(e){const t=e.t,R=p=>(p-ME+NP)%NP;
  if(t=='trump'){if(e.tc){$('dk').insertAdjacentHTML('afterbegin',`<div class="tc anim">${cd(e.tc)}</div>`);msg(`Si scopre la briscola: ${sp(e.tc.s)}`)}else msg('Nessuna briscola in questo turno');setInfo(true);return}
  if(t=='bidturn'){const p=R(e.p);mark(p);cam(p,p!=0);msg('');return}
  if(t=='think'){const p=R(e.p);msg(NM[p]+' sta pensando…');say(p,'…');return}
- if(t=='ask'&&e.kind=='bid'){G.mode='bid';msg('Quante mani farai?<br>'+Array.from({length:e.n+1},(_,i)=>`<button ${i===e.forb?'disabled':''} onclick="sendAct(${i})">${i}</button>`).join(''));if(e.limit>0)startTimer(e.limit);return}
+ if(t=='ask'&&e.kind=='bid'){G.mode='bid';{const k=e.n+1,cols=k<=6?k:Math.ceil(k/2);msg(`Quante mani farai?<div class="bids" style="grid-template-columns:repeat(${cols},1fr)">`+Array.from({length:k},(_,i)=>`<button ${i===e.forb?'disabled':''} onclick="sendAct(${i})">${i}</button>`).join('')+'</div>')};if(e.limit>0)startTimer(e.limit);return}
  if(t=='bid'){const p=R(e.p);stopTimer();G.mode='';G.bids[p]=e.b;say(p,`${e.b}<small>dichiaro</small>`);upd();msg('');return}
  if(t=='bidclear'){say(R(e.p),'');return}
  if(t=='play'){G.fshow=false;upd();cam(null);mark(-1);$('world').classList.add('play');document.body.classList.add('playing');msg('');return}
@@ -328,8 +336,8 @@ function connect(first){closeNet();show('<p>Connessione in corso…</p>');
  ws.onclose=()=>{if(!NET||NET.ws!==ws)return;if(CODE&&TOKEN){msg('Connessione persa, riprovo…');setTimeout(()=>{if(CODE&&TOKEN)connect(()=>NET.send({t:'join',code:CODE,token:TOKEN,...prof()}))},1500)}else{NET=null;onlineScreen('',opened?'Connessione chiusa.':'Il gioco online non è disponibile in questa pagina: serve il server (vedi istruzioni).')}}}
 function closeNet(){if(NET&&NET.ws){const w=NET.ws;NET=null;try{w.close()}catch(e){}}}
 
-const RXS=['👏','😂','🫪','😎','\u2764\uFE0F','🤬','🤡','😭','🎉'];let rxLast=0;
-function buildRx(){$('rxt').innerHTML=RXS.map(x=>`<button onclick="sendRx('${x}')">${x}</button>`).join('')}
+const RXS=((window.REACTIONS&&window.REACTIONS.length)?window.REACTIONS:['👏','😂','😮','🔥','\u2764\uFE0F','👍','😭','🎉']).slice(0,16);let rxLast=0;
+function buildRx(){$('rxt').classList.toggle('wide',RXS.length>8);$('rxt').innerHTML=RXS.map(x=>`<button onclick="sendRx('${x}')">${x}</button>`).join('')}
 function toggleRx(){$('rxt').classList.toggle('open')}
 function sendRx(e){const n=Date.now();if(n-rxLast<500)return;rxLast=n;if(NET&&NET.online)NET.send({t:'react',e});else{floatRx(0,e);botReact()}$('rxt').classList.remove('open')}
 function floatRx(p,e){const f=$('rxf');if(!f)return;const d=document.createElement('div');d.className='rf';d.style.setProperty('--dx',(Math.random()*40-30)+'px');d.innerHTML=`${e}<i style="background:${CL[p]||'#666'}">${EM[p]||''}</i>`;f.appendChild(d);setTimeout(()=>d.remove(),3100)}
@@ -350,5 +358,6 @@ function resetBoard(){ME=0;setSeats([{name:'Tu',em:'😀',color:'#2f7de1'},{name
  $('dk').innerHTML='';$('trk').innerHTML='';$('hand').innerHTML='';$('info').textContent='';msg('');stopTimer();$('world').classList.remove('play');document.body.classList.remove('playing');$('trs').innerHTML='';$('exit').style.display='none';$('rxw').style.display='none';$('rxt').classList.remove('open');upd()}
 function leaveGame(){if(NET&&NET.online){CODE='';TOKEN='';LOB=null;NET.send({t:'leave'});closeNet();try{history.replaceState(null,'',location.pathname)}catch(e){}}
  if(ENG){ENG.stop();ENG=null}NET=null;inGame=false;resetBoard();mainScreen()}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(inGame&&G&&G.hands&&G.hands[0]&&G.hands[0].length)showHand(G.mode=='card'?G.legal:undefined)},150)});
 PROF=loadProf();resetBoard();mainScreen();
 </script></body></html>

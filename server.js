@@ -21,7 +21,8 @@ const srv = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server: srv, path: '/ws', maxPayload: 4096 });
 const rooms = new Map();
-const REACTIONS = ['👏', '😂', '😮', '🔥', '\u2764\uFE0F', '👍', '😭', '🎉'];
+const EMOJI_RE = /^(?:\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*|\p{Regional_Indicator}{2})$/u;
+const isEmoji = e => typeof e === 'string' && e.length <= 16 && EMOJI_RE.test(e);
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
 
 function mkCode() {
@@ -129,7 +130,7 @@ wss.on('connection', ws => {
     if (m.t === 'join') return join(ws, m, false);
     const room = ws.room; if (!room) return;
     if (m.t === 'react') {
-      if (!REACTIONS.includes(m.e)) return;
+      if (!isEmoji(m.e)) return;
       const now = Date.now(), en = ws.entry; en.rx = (en.rx || []).filter(x => now - x < 5000);
       if (en.rx.length >= 6) return; en.rx.push(now);
       const from = room.pl.indexOf(en);

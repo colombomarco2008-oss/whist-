@@ -6,3 +6,6 @@ window.PRIV = {
   regione: 'Francoforte (UE)',
   data: '12 dicembre 2026'                     // ultimo aggiornamento dell'informativa
 };
+
+/* Emoji delle reazioni (massimo 16). Puoi cambiarle liberamente: basta una emoji per voce. */
+window.REACTIONS = ['👏', '😂', '😮', '🔥', '\u2764\uFE0F', '👍', '😭', '🎉'];

@@ -8,4 +8,4 @@ window.PRIV = {
 };
 
 /* Emoji delle reazioni (massimo 16). Puoi cambiarle liberamente: basta una emoji per voce. */
-window.REACTIONS = ['👏', '😂', '😮', '🔥', '\u2764\uFE0F', '👍', '😭', '🎉'];
+window.REACTIONS = ['\u{1F389}', '\u{1F602}', '\u{1FAEA}', '\u{1F921}', '\u{1F62D}', '\u{1F92C}', '\u{1F60E}', '\u{1F525}', '\u{1F44D}', '\u{1F44F}'];
